@@ -39,8 +39,10 @@ Fr-docs is a generic, configurable documentation builder for Python projects. It
 - **Page preloading**: Preload page links for faster browsing.
 - **Configurable elements**: Configure project name, icon, copyright, topbar links, etc.
 
-
 ### Projects that use fr-docs
 
 - [Fr-docs](https://omena0.dev/fr-docs/)
 - [PyJavaBridge](https://omena0.dev/PyJavaBridge)
+- [Fr-os](https://omena0.dev/fr-os)
+- [Fr-async](https://omena0.dev/fr-async)
+- [osurp](https://omena0,dev/osurp)

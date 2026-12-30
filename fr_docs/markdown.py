@@ -1,6 +1,7 @@
 """Markdown conversion and link handling for fr-docs."""
 
 import html
+import operator
 import re
 import threading
 from itertools import starmap
@@ -187,7 +188,7 @@ def process_footnotes(md_text):
     used_indices = set()
 
     # Add footnote-used tags that have titles, in first-use order
-    for tag, idx in sorted(footnote_order.items(), key=lambda kv: kv[1]):
+    for tag, idx in sorted(footnote_order.items(), key=operator.itemgetter(1)):
         if tag in definitions and definitions[tag]["title"]:
             d = definitions[tag]
             references.append(
@@ -553,10 +554,8 @@ def _process_code_refs_in_html_block(block_html, start_counter):
     return processed, code_refs
 
 
-def auto_link_markdown(md_text, search_map):
-    """Auto-link plain class names in Markdown to their docs using search_map."""
-    if not search_map:
-        return md_text
+def process_inline_copy_commands(md_text):
+    """Convert c-prefixed inline code spans into clickable copy-command links."""
 
     code_fence_pat = re.compile(r"```[\s\S]*?```")
     code_fences = []
